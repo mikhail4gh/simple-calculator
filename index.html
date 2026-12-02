@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY BASIC CALCULATOR</title>
+    <style>
+        .whole-calculator {
+         width: 350px;
+         background-color: #1e1e1e;
+         padding: 20px;
+         border-radius: 20px;
+         margin: 50px auto;
+         }
+         .top-box {
+         background-color: white;
+         display: flex;
+         flex-direction: column;
+         padding: 15px;
+         border-radius: 12px;
+         margin-bottom: 15px;
+         text-align: center;
+         gap: 15px;
+         }
+         .buttons {
+         display: grid;
+         grid-template-columns: repeat(4, 1fr);
+         gap: 10px;
+         }
+         .number-btn {
+         padding: 15px;
+         font-size: 18px;
+         background-color: #333333;
+         color: white;
+         border: none;
+         border-radius: 10px;
+         cursor: pointer;
+         }
+         .operator-btn {
+         padding: 15px;
+         font-size: 18px;
+         background-color: #ff9500;
+         color: white;
+         border: none;
+         border-radius: 10px;
+         cursor: pointer;
+         }
+         .clear-btn {
+         padding: 15px;
+         font-size: 18px;
+         background-color: #ff3b30;
+         color: white;
+         border: none;
+         border-radius: 10px;
+         cursor: pointer;
+         }
+         #num1, #num2 {
+         width: 40%;
+         padding: 8px;
+         font-size: 20px;
+         text-align: center;
+         border-radius: 8px;
+         border: 1px solid #cccccc;
+         font-size: 16px;
+         font-weight: bold;
+         }
+         
+         .equal-btn {
+         padding: 15px;
+         font-size: 18px;
+         background-color: #34c759;
+         color: white;
+         border: none;
+         border-radius: 10px;
+         cursor: pointer;
+         }
+         #op {
+         width: 20px;
+         padding: 8px;
+         font-size: 22px;
+         font-weight: bold;
+         text-align: center;
+         background-color: #eeeeee;
+         border-radius: 50px;
+         border: 1px solid #cccccc;
+         }
+         .boxes {
+            display: flex;
+            gap: 10px;
+         }
+         #ans {
+            padding: 10px;
+            color: green;
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+         }
+    </style>
+</head>
+<body>
+    <div class="whole-calculator">
+        <div class="top-box">
+            <div class="boxes">
+            <input id="num1" type="number">
+            <div id="op"></div>
+            <input id="num2" type="number">
+            </div>
+            <input id="ans"></input>
+        </div>
+        <div class="buttons">
+            <button class="clear-btn" onclick="clearAll()">C</button>
+            <button class="operator-btn" onclick="pickOp('/')">/</button>
+            <button class="operator-btn" onclick="pickOp('*')">x</button>
+            <button class="operator-btn" onclick="pickOp('-')">-</button>
+            <button class="number-btn" onclick="addNum('7')">7</button>
+            <button class="number-btn" onclick="addNum('8')">8</button>
+            <button class="number-btn" onclick="addNum('9')">9</button>
+            <button class="operator-btn" onclick="pickOp('+')">+</button>
+            <button class="number-btn" onclick="addNum('4')">4</button>
+            <button class="number-btn" onclick="addNum('5')">5</button>
+            <button class="number-btn" onclick="addNum('6')">6</button>
+            <button class="equal-btn" onclick="calculate()">=</button>
+            <button class="number-btn" onclick="addNum('1')">1</button>
+            <button class="number-btn" onclick="addNum('2')">2</button>
+            <button class="number-btn" onclick="addNum('3')">3</button>
+            <button class="number-btn" onclick="addNum('0')">0</button>
+            <button class="number-btn" onclick="addNum('.')">.</button>
+        </div>
+    </div>
+    <script>
+        let myOp = "";
+        function addNum(num) {
+            let box1 = document.getElementById("num1");
+            let box2 = document.getElementById("num2");
+            if (myOp ===""){
+                box1.value = box1.value + num;
+            } else { box2.value = box2.value + num;}
+        }
+        function pickOp(op) {
+            myOp = op;
+            let boxOp = document.getElementById("op");
+            if (boxOp) {boxOp.textContent = op;}
+        }
+        function calculate(){
+            let box1 = document.getElementById("num1");
+            let box2 = document.getElementById("num2");
+            let boxAns = document.getElementById("ans");
+
+            let number1 =  Number(box1.value);
+            let number2 =  Number(box2.value);
+
+            let ans = 0;
+            if (myOp === "+"){
+                ans = number1 + number2;
+            }
+            else if (myOp === "-"){
+                ans = number1 - number2;
+            }
+            else if (myOp === "*"){
+                ans = number1 * number2;
+            }
+            else if (myOp === "/"){
+                ans = number1 / number2;
+            }
+
+            boxAns.value = ans;
+        }
+
+         function clearAll() {
+            let box1 = document.getElementById("num1");
+            let box2 = document.getElementById("num2");
+            let boxAns = document.getElementById("ans");
+
+            box1.value = "";
+            box2.value = "";
+            boxAns.value = "";
+            myOp = "";
+            }
+            
+    </script>
+</body>
+</html>
