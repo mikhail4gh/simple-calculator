@@ -95,6 +95,7 @@
             font-weight: bold;
             text-align: center;
          }
+         /* NORMAL MOBILE PHONE */
          @media (max-width: 480px) {
           body {padding: 8px; 
           box-sizing: border-box;}
@@ -158,6 +159,7 @@
         </div>
     </div>
     <script>
+        // DIGITS FUNCTION
         let myOp = "";
         function addNum(num) {
             let box1 = document.getElementById("num1");
@@ -166,11 +168,15 @@
                 box1.value = box1.value + num;
             } else { box2.value = box2.value + num;}
         }
+
+        // OPERATORS FUNCTION
         function pickOp(op) {
             myOp = op;
             let boxOp = document.getElementById("op");
             if (boxOp) {boxOp.textContent = op;}
         }
+
+        // OUR EQUAL TO BUTTON TO CALCULATE
         function calculate(){
             let box1 = document.getElementById("num1");
             let box2 = document.getElementById("num2");
@@ -195,7 +201,7 @@
 
             boxAns.value = ans;
         }
-
+        //   CLEAR FUNCTION BUTTON
          function clearAll() {
             let box1 = document.getElementById("num1");
             let box2 = document.getElementById("num2");
@@ -206,7 +212,6 @@
             boxAns.value = "";
             myOp = "";
             }
-            
     </script>
 </body>
 </html>
